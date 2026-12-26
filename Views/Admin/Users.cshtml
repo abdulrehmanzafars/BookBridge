@@ -1,0 +1,61 @@
+@* Admin/Users.cshtml *@
+@model List<BookBridge.Models.Entities.ApplicationUser>
+@{
+    ViewData["Title"] = "User Management";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 style="font-family:var(--font-body);font-weight:600;margin-bottom:4px;">User Management</h2>
+        <p class="text-muted mb-0">@Model.Count total users</p>
+    </div>
+</div>
+
+<div class="admin-table">
+    <table class="table">
+        <thead>
+            <tr><th>User</th><th>City</th><th>Rating</th><th>Joined</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="@(user.ProfilePicture ?? "/images/default-avatar.png")"
+                                 style="width:36px;height:36px;border-radius:50%;object-fit:cover;"
+                                 onerror="this.src='/images/default-avatar.png'" />
+                            <div>
+                                <div style="font-weight:600;font-size:0.875rem;">@user.FullName</div>
+                                <div style="font-size:0.75rem;color:var(--text-muted);">@user.Email</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="font-size:0.875rem;">@(user.City ?? "—")</td>
+                    <td>
+                        <div class="stars" style="font-size:0.8rem;">
+                            @for (int i = 1; i <= 5; i++) { @(i <= Math.Round(user.AverageRating) ? "★" : "☆") }
+                        </div>
+                    </td>
+                    <td style="font-size:0.8rem;color:var(--text-muted);">@user.CreatedAt.ToString("dd MMM yyyy")</td>
+                    <td>
+                        @if (user.IsVerified)
+                        { <span class="status-badge badge-approved">Verified</span> }
+                        else
+                        { <span class="status-badge badge-pending">Active</span> }
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1 flex-wrap">
+                            <form asp-action="MakeAdmin" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@user.Id" />
+                                <button type="submit" class="btn btn-sm bb-btn-ghost"
+                                        data-confirm="Make @user.FullName an admin?">Admin</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

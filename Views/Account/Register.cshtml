@@ -1,0 +1,108 @@
+@model BookBridge.Models.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Create Account";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="auth-card">
+    <div class="auth-header">
+        <div class="brand-icon mb-3" style="width:48px;height:48px;font-size:1.4rem;margin:0 auto;">
+            <i class="bi bi-book-half"></i>
+        </div>
+        <h1 class="auth-title">Join BookBridge</h1>
+        <p class="auth-subtitle">Create your free account and start reading</p>
+    </div>
+
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 mb-4"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <div class="input-icon-wrap">
+                <i class="bi bi-person input-icon"></i>
+                <input asp-for="FullName" class="form-control bb-input input-with-icon"
+                       placeholder="Your full name" autocomplete="name" />
+            </div>
+            <span asp-validation-for="FullName" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <div class="input-icon-wrap">
+                <i class="bi bi-envelope input-icon"></i>
+                <input asp-for="Email" type="email" class="form-control bb-input input-with-icon"
+                       placeholder="your@email.com" autocomplete="email" />
+            </div>
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Phone Number</label>
+                <input asp-for="PhoneNumber" class="form-control bb-input" placeholder="03XX-XXXXXXX" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">City</label>
+                <select asp-for="City" class="form-select bb-input">
+                    <option value="">Select city</option>
+                    @foreach (var city in new[] { "Lahore", "Karachi", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar", "Quetta", "Sialkot", "Other" })
+                    {
+                        <option value="@city">@city</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <div class="input-icon-wrap">
+                <i class="bi bi-lock input-icon"></i>
+                <input asp-for="Password" type="password" class="form-control bb-input input-with-icon"
+                       placeholder="Min. 8 characters" id="regPassword" autocomplete="new-password" />
+                <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+            <span asp-validation-for="Password" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Confirm Password</label>
+            <div class="input-icon-wrap">
+                <i class="bi bi-lock-fill input-icon"></i>
+                <input asp-for="ConfirmPassword" type="password" class="form-control bb-input input-with-icon"
+                       placeholder="Re-enter password" id="confirmPassword" autocomplete="new-password" />
+                <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', this)">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <div class="form-check">
+                <input asp-for="AgreeToTerms" class="form-check-input" type="checkbox" required />
+                <label class="form-check-label" style="font-size:0.85rem;">
+                    I agree to the <a href="#" class="fw-600">Terms of Service</a> and <a href="#" class="fw-600">Privacy Policy</a>.
+                    I understand that my identity may be verified for security.
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn bb-btn-primary w-100 btn-lg mb-4">
+            Create Free Account <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+
+        <div class="text-center">
+            <span class="text-muted" style="font-size:0.875rem;">Already have an account?</span>
+            <a asp-action="Login" class="ms-1 fw-600" style="font-size:0.875rem;">Sign in</a>
+        </div>
+
+        <div class="text-center mt-4">
+            <div class="d-flex align-items-center gap-2 justify-content-center text-muted" style="font-size:0.8rem;">
+                <i class="bi bi-shield-check text-success"></i>
+                <span>Your data is encrypted & secure</span>
+            </div>
+        </div>
+    </form>
+</div>

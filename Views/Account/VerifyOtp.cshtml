@@ -1,0 +1,100 @@
+@model BookBridge.Models.ViewModels.VerifyOtpViewModel
+@{
+    ViewData["Title"] = "Verify your email";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+    var maskedEmail = ViewData["MaskedEmail"] as string ?? Model.Email;
+}
+
+<div class="auth-card">
+    <div class="auth-header">
+        <div class="brand-icon mb-3" style="width:48px;height:48px;font-size:1.4rem;margin:0 auto;">
+            <i class="bi bi-envelope-check"></i>
+        </div>
+        <h1 class="auth-title">Verify your email</h1>
+        <p class="auth-subtitle">We sent a 6-digit code to <strong>@maskedEmail</strong></p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success rounded-3 mb-4" role="alert">
+            <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger rounded-3 mb-4" role="alert">
+            <i class="bi bi-exclamation-circle me-2"></i>@TempData["Error"]
+        </div>
+    }
+    @if (TempData["Info"] != null)
+    {
+        <div class="alert alert-info rounded-3 mb-4" role="alert">
+            <i class="bi bi-info-circle me-2"></i>@TempData["Info"]
+        </div>
+    }
+
+    <form asp-action="VerifyOtp" method="post">
+        <input asp-for="Email" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 mb-4"></div>
+
+        <div class="mb-4">
+            <label asp-for="Code" class="form-label">Verification Code</label>
+            <input asp-for="Code" type="text" class="form-control bb-input text-center fw-600"
+                   style="letter-spacing:0.35em;font-size:1.25rem;"
+                   placeholder="000000" inputmode="numeric" maxlength="6"
+                   pattern="[0-9]{6}" autocomplete="one-time-code" autofocus />
+            <span asp-validation-for="Code" class="text-danger small"></span>
+        </div>
+
+        <button type="submit" class="btn bb-btn-primary w-100 btn-lg mb-3">
+            Verify <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+    </form>
+
+    <form asp-action="ResendOtp" method="post" class="mb-4">
+        <input type="hidden" name="email" value="@Model.Email" />
+        <button type="submit" id="resendBtn" class="btn bb-btn-ghost w-100"
+                @(Model.ResendSecondsRemaining > 0 ? "disabled" : null)>
+            <i class="bi bi-arrow-clockwise me-2"></i>
+            <span id="resendText">
+                @(Model.ResendSecondsRemaining > 0 ? $"Resend code ({Model.ResendSecondsRemaining}s)" : "Resend code")
+            </span>
+        </button>
+    </form>
+
+    <div class="text-center">
+        <a asp-action="Login" class="text-muted small">
+            <i class="bi bi-arrow-left me-1"></i>Back to Sign In
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const codeInput = document.getElementById('Code');
+            if (codeInput) {
+                codeInput.addEventListener('input', function () {
+                    this.value = this.value.replace(/\D/g, '').slice(0, 6);
+                });
+            }
+
+            let remaining = @Model.ResendSecondsRemaining;
+            const resendBtn = document.getElementById('resendBtn');
+            const resendText = document.getElementById('resendText');
+            if (!resendBtn || !resendText || remaining <= 0) return;
+
+            resendBtn.disabled = true;
+            const timer = setInterval(function () {
+                remaining -= 1;
+                if (remaining <= 0) {
+                    clearInterval(timer);
+                    resendBtn.disabled = false;
+                    resendText.textContent = 'Resend code';
+                } else {
+                    resendText.textContent = `Resend code (${remaining}s)`;
+                }
+            }, 1000);
+        })();
+    </script>
+}

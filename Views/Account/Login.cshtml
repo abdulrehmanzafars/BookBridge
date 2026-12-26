@@ -1,0 +1,63 @@
+@* Login.cshtml *@
+@model BookBridge.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Sign In";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="auth-card">
+    <div class="auth-header">
+        <div class="brand-icon mb-3" style="width:48px;height:48px;font-size:1.4rem;margin:0 auto;">
+            <i class="bi bi-book-half"></i>
+        </div>
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-subtitle">Sign in to your BookBridge account</p>
+    </div>
+
+    <form asp-action="Login" method="post">
+        <input type="hidden" name="returnUrl" value="@Context.Request.Query["returnUrl"]" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 mb-4"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <div class="input-icon-wrap">
+                <i class="bi bi-envelope input-icon"></i>
+                <input asp-for="Email" type="email" class="form-control bb-input input-with-icon"
+                       placeholder="your@email.com" autocomplete="email" />
+            </div>
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <div class="d-flex justify-content-between">
+                <label class="form-label">Password</label>
+                <a asp-action="ForgotPassword" class="text-muted small" style="font-size:0.82rem;">Forgot password?</a>
+            </div>
+            <div class="input-icon-wrap">
+                <i class="bi bi-lock input-icon"></i>
+                <input asp-for="Password" type="password" class="form-control bb-input input-with-icon"
+                       placeholder="••••••••" id="passwordInput" autocomplete="current-password" />
+                <button type="button" class="password-toggle" onclick="togglePassword('passwordInput', this)">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+            <span asp-validation-for="Password" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4 d-flex align-items-center justify-content-between">
+            <div class="form-check">
+                <input asp-for="RememberMe" class="form-check-input" type="checkbox" />
+                <label asp-for="RememberMe" class="form-check-label" style="font-size:0.875rem;">Remember me</label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn bb-btn-primary w-100 btn-lg mb-4">
+            Sign In <i class="bi bi-arrow-right ms-2"></i>
+        </button>
+
+        <div class="text-center">
+            <span class="text-muted" style="font-size:0.875rem;">Don't have an account?</span>
+            <a asp-action="Register" class="ms-1 fw-600" style="font-size:0.875rem;">Create one free</a>
+        </div>
+    </form>
+</div>
