@@ -72,6 +72,8 @@ For local testing only. The user accounts come from the sample SQL script.
 | User | `ahmed@example.com` | `User@123456` |
 | User | `sara@example.com` | `User@123456` |
 | User | `usman@example.com` | `User@123456` |
+| User | `abdur@example.com` | `User@123456` |
+
 
 ---
 ####
