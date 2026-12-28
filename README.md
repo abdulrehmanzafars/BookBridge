@@ -17,7 +17,6 @@ BookBridge is a website where people can sell, lend, donate or exchange books, a
 - **Borrow a book.** The owner approves or rejects the request, and a countdown shows the time left.
 - **Chat in real time** with an owner and share pictures.
 - **Get notifications** and leave 1 to 5 star reviews.
-- **Ask for help** through support tickets.
 - **Sign up securely** with a code sent to your email. The same method resets a forgotten password.
 
 Admins can manage users, books, categories, reports and support tickets from their own dashboard.
