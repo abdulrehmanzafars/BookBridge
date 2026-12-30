@@ -10,13 +10,12 @@ BookBridge is a website where people can sell, lend, donate or exchange books, a
 | Masab Rao | 2026(S)-DS-42 |
 | Abdul Hannan Nawab | 2026(S)-DS-05 |
 | Abdur Rehman | 2026(S)-DS- 14 |
-
 2nd semester Project
 ## What you can do
 
 - **List a book** with up to 5 photos, to sell, lend, donate or exchange.
 - **Borrow a book.** The owner approves or rejects the request, and a countdown shows the time left.
-- **Chat in real time** with an owner and share pictures.
+- **Chat** with an owner and share pictures.
 - **Get notifications** and leave 1 to 5 star reviews.
 - **Sign up securely** with a code sent to your email. The same method resets a forgotten password.
 
